@@ -1,0 +1,3 @@
+interface:
+  display_name: "Coverage Identification"
+  short_description: "Identify coverage items and mappings from black-box test cases"

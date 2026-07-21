@@ -1,0 +1,3 @@
+interface:
+  display_name: "Code White Box Test Design"
+  short_description: "Inspect the current workspace and generate code-level white-box test artifacts"

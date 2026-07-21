@@ -1,0 +1,3 @@
+interface:
+  display_name: "Test Oracle Generation"
+  short_description: "Generate FR5.0 expected results with basis and confidence"

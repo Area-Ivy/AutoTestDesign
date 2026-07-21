@@ -1,0 +1,3 @@
+interface:
+  display_name: "Coverage Analysis"
+  short_description: "Analyze coverage completeness and traceability"

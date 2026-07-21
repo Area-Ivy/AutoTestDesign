@@ -1,0 +1,3 @@
+interface:
+  display_name: "Requirement Structuring"
+  short_description: "Structure requirements into 8-column rows with risk and priority"

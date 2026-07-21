@@ -1,0 +1,3 @@
+interface:
+  display_name: "White Box Coverage Generation"
+  short_description: "Inspect the current workspace and generate white-box coverage items"

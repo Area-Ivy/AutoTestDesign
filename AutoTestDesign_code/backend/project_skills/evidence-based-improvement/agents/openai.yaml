@@ -1,0 +1,3 @@
+interface:
+  display_name: "Evidence Based Improvement"
+  short_description: "Suggest evidence-based test design improvements"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "State Model Test Design"
+  short_description: "Generate FR4.0 state models and coverage-driven test sequences"
