@@ -1,0 +1,41 @@
+FROM python:3.6-buster
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    DJANGO_SETTINGS_MODULE=config.settings.test \
+    DATABASE_URL=sqlite:////tmp/bootcamp-qa-test.sqlite3 \
+    SECRET_KEY=bootcamp-qa-test-secret \
+    REDIS_URL=redis://127.0.0.1:6379 \
+    ACCOUNT_ALLOW_REGISTRATION=True
+
+WORKDIR /workspace/target_app/bootcamp
+
+RUN sed -i 's|http://deb.debian.org/debian|http://archive.debian.org/debian|g' /etc/apt/sources.list \
+    && sed -i 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|g' /etc/apt/sources.list \
+    && printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/99archive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        gettext \
+        git \
+        libffi-dev \
+        libjpeg-dev \
+        libpq-dev \
+        zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY target_app/bootcamp/requirements/base.txt /tmp/bootcamp-base.txt
+COPY test_scripts/qa/bootcamp_py36_constraints.txt /tmp/bootcamp-constraints.txt
+
+RUN python -m pip install --upgrade "pip==21.3.1" "setuptools==59.6.0" "wheel==0.37.1" \
+    && pip install -r /tmp/bootcamp-base.txt -c /tmp/bootcamp-constraints.txt \
+    && pip install \
+        "pytest==6.2.5" \
+        "pytest-django==4.5.2" \
+        "pytest-cov==2.12.1"
+
+COPY target_app/bootcamp /workspace/target_app/bootcamp
+COPY test_scripts/qa /workspace/test_scripts/qa
+
+CMD ["pytest", "../../test_scripts/qa/test_qa_enhanced.py", "--ds=config.settings.test", "-q", "-ra"]
